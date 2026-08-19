@@ -1,0 +1,201 @@
+/* 7 Mrekullitë e Botës Moderne — Muze Virtual */
+:root {
+  --bg: #14110d;
+  --surface: #1b1712;
+  --card: #201b15;
+  --text: #f3ece1;
+  --muted: #b7a993;
+  --border: #3a3025;
+  --gold: #d9b169;
+  --gold-soft: rgba(217, 177, 105, 0.16);
+  --shadow: 0 26px 70px -32px rgba(0, 0, 0, 0.8);
+  --radius: 18px;
+  --scale: 1;
+}
+
+html[data-theme="light"] {
+  --bg: #f7f3ea;
+  --surface: #fffcf6;
+  --card: #fffdf8;
+  --text: #2b2318;
+  --muted: #6d6152;
+  --border: #e2d8c6;
+  --gold: #9a7326;
+  --gold-soft: rgba(154, 115, 38, 0.12);
+  --shadow: 0 24px 60px -30px rgba(80, 60, 20, 0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: calc(16px * var(--scale)); }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, .display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+img { max-width: 100%; display: block; }
+button { font: inherit; cursor: pointer; }
+
+.wrap { width: min(1120px, 92vw); margin: 0 auto; }
+
+/* ---------- Navbar ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0; flex-wrap: wrap; }
+.brand { font-family: "Cormorant Garamond", serif; font-size: 1.35rem; color: var(--gold); letter-spacing: 0.02em; white-space: nowrap; }
+.nav-links { display: flex; gap: 1.1rem; margin-left: auto; flex-wrap: wrap; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.nav-links a:hover { color: var(--gold); }
+.nav-tools { display: flex; align-items: center; gap: 0.4rem; }
+.pill {
+  border: 1px solid var(--border); background: transparent; color: var(--text);
+  border-radius: 999px; padding: 0.3rem 0.65rem; font-size: 0.8rem; line-height: 1;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.pill:hover { border-color: var(--gold); color: var(--gold); }
+.pill.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+.group { display: flex; gap: 0.25rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem; }
+.group .pill { border: none; padding: 0.25rem 0.5rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: 92vh; display: grid; align-items: center;
+  padding: 7rem 0 4rem; overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.35; transform: scale(1.05); }
+.hero-veil { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 50%, transparent), color-mix(in srgb, var(--bg) 92%, transparent) 65%, var(--bg)); }
+.hero-content { position: relative; text-align: center; }
+.kicker { color: var(--gold); text-transform: uppercase; letter-spacing: 0.35em; font-size: 0.72rem; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin: 1rem 0; }
+.hero p { color: var(--muted); max-width: 45rem; margin: 0 auto; }
+.cta {
+  display: inline-block; margin-top: 2rem; text-decoration: none;
+  background: linear-gradient(135deg, #e0c184, #a97f34); color: #191307;
+  padding: 0.85rem 2rem; border-radius: 999px; font-weight: 600; letter-spacing: 0.04em;
+  box-shadow: 0 0 26px rgba(217, 177, 105, 0.35);
+}
+.cta:hover { filter: brightness(1.07); }
+
+/* ---------- Sections ---------- */
+section { padding: 5rem 0; }
+.sec-title { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.sec-sub { color: var(--muted); margin-top: 0.5rem; }
+
+.grid { display: grid; gap: 1.4rem; margin-top: 2.5rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow); text-align: left;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+  display: flex; flex-direction: column; padding: 0;
+}
+.card:hover { transform: translateY(-6px); border-color: var(--gold); }
+.card .thumb { aspect-ratio: 4/3; overflow: hidden; }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.card:hover .thumb img { transform: scale(1.07); }
+.card-body { padding: 1.1rem 1.2rem 1.3rem; }
+.card h3 { font-size: 1.5rem; color: var(--text); }
+.card .country { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.card p { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; }
+.more { color: var(--gold); font-size: 0.85rem; margin-top: 0.9rem; display: inline-block; }
+
+/* ---------- Modal ---------- */
+.modal-back {
+  position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.7);
+  display: none; align-items: center; justify-content: center; padding: 1rem;
+  backdrop-filter: blur(4px);
+}
+.modal-back.open { display: flex; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  max-width: 780px; width: 100%; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow);
+}
+.modal img { width: 100%; height: 260px; object-fit: cover; }
+.modal-body { padding: 1.6rem; }
+.modal h3 { font-size: 2rem; }
+.modal h4 { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 1.3rem; }
+.modal p, .modal li { color: var(--muted); font-size: 0.95rem; }
+.modal ul { margin: 0.4rem 0 0 1.1rem; }
+
+/* ---------- Map ---------- */
+.map-box { position: relative; margin-top: 2.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 1.5rem; box-shadow: var(--shadow); }
+.map-area { position: relative; aspect-ratio: 2/1; }
+.dot {
+  position: absolute; transform: translate(-50%, -50%); background: none; border: none; padding: 0;
+}
+.dot span.pt {
+  display: block; width: 13px; height: 13px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 18px rgba(217,177,105,0.7); transition: transform 0.3s;
+}
+.dot:hover span.pt, .dot.on span.pt { transform: scale(1.6); }
+.dot span.lbl {
+  position: absolute; left: 50%; top: 130%; transform: translateX(-50%); white-space: nowrap;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+  padding: 2px 8px; font-size: 0.68rem; opacity: 0; transition: opacity 0.25s; pointer-events: none;
+}
+.dot:hover span.lbl { opacity: 1; }
+.map-info { margin-top: 1.5rem; text-align: center; border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem; color: var(--muted); }
+.map-info.active { color: var(--gold); font-family: "Cormorant Garamond", serif; font-size: 1.25rem; }
+
+/* ---------- Chat ---------- */
+.chat { margin-top: 2.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; }
+.chat-log { padding: 1.2rem; height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; }
+.msg { max-width: 80%; padding: 0.6rem 0.95rem; border-radius: 16px; font-size: 0.93rem; }
+.msg.bot { background: var(--gold-soft); border: 1px solid var(--border); align-self: flex-start; }
+.msg.me { background: var(--gold); color: #1a1409; align-self: flex-end; }
+.chat-form { display: flex; gap: 0.6rem; border-top: 1px solid var(--border); padding: 0.8rem; }
+.chat-form input {
+  flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.65rem 1rem; color: var(--text); font: inherit; outline: none;
+}
+.chat-form input:focus { border-color: var(--gold); }
+.send { background: var(--gold); color: #1a1409; border: none; border-radius: 999px; padding: 0.65rem 1.4rem; font-weight: 600; }
+
+/* ---------- Quiz ---------- */
+.quiz { margin-top: 2.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 1.8rem; box-shadow: var(--shadow); }
+.bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 1.4rem; }
+.bar i { display: block; height: 100%; background: var(--gold); transition: width 0.35s ease; }
+.q { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; margin-bottom: 1.1rem; }
+.opts { display: grid; gap: 0.6rem; }
+.opt {
+  text-align: left; background: var(--card); border: 1px solid var(--border); color: var(--text);
+  border-radius: 12px; padding: 0.75rem 1rem; transition: 0.2s;
+}
+.opt:hover { border-color: var(--gold); }
+.opt.correct { border-color: #6cbf7a; background: rgba(108, 191, 122, 0.15); }
+.opt.wrong { border-color: #d17070; background: rgba(209, 112, 112, 0.15); }
+.quiz-meta { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.result { text-align: center; }
+.result .score { font-family: "Cormorant Garamond", serif; font-size: 3.4rem; color: var(--gold); }
+
+/* ---------- About / Footer ---------- */
+.about-points { list-style: none; margin-top: 1.2rem; display: grid; gap: 0.6rem; }
+.about-points li { color: var(--muted); padding-left: 1.4rem; position: relative; }
+.about-points li::before { content: "◆"; color: var(--gold); position: absolute; left: 0; font-size: 0.7rem; top: 0.35rem; }
+footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+@media (max-width: 640px) {
+  .nav-links { order: 3; width: 100%; margin-left: 0; justify-content: space-between; gap: 0.5rem; }
+  .nav-tools { margin-left: auto; }
+  .modal img { height: 190px; }
+}
+
+/* Gjëegjëza */
+.riddle-q{font-family:"Cormorant Garamond",serif;font-size:1.6rem;line-height:1.35;margin:.9rem 0 0;color:var(--fg)}
+.riddle-hint{margin:.9rem 0 0;color:var(--muted);font-size:.95rem}
+.riddle-answer{margin-top:1.2rem;padding:.9rem 1.1rem;border-radius:1rem;background:linear-gradient(135deg,var(--gold),#e8c874);color:#1a1408;font-family:"Cormorant Garamond",serif;font-size:1.3rem}
+.riddle-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
